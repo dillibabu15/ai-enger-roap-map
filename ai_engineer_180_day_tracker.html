@@ -4,42 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>180-Day AI Engineer Tracker</title>
+<meta name="theme-color" content="#e9eee8">
 <style>
-:root{--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--text:#edf2ff;--muted:#9aa9c2;--line:#293650;--accent:#7c9cff;--green:#43c59e;--yellow:#f3c969;--red:#ff7d87}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a2d);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}
-.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
-header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
-.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-h1{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:6px 0}h2{font-size:21px;margin:0 0 14px}h3{font-size:16px;margin:0 0 7px}
-p{color:var(--muted);margin:5px 0}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
-.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#081126;font-weight:800}
-.btn.danger{color:#ff9da4}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,1fr);margin:20px 0}
-.card{background:rgba(19,27,46,.94);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stat strong{display:block;font-size:27px;margin-top:3px}.stat span{font-size:12px;color:var(--muted)}
-.progress{height:9px;background:#26334b;border-radius:20px;overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:20px;transition:width .2s}
-.layout{grid-template-columns: minmax(0,1.5fr) minmax(280px,.8fr);align-items:start}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted)}.tab.active{background:var(--panel2);color:var(--text);border-color:var(--accent)}
-.months{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.month{padding:12px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px}.month.active{border-color:var(--accent);background:#1b2945}.month b{display:block}.month small{color:var(--muted)}
-.task{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}.task label{cursor:pointer}.task.done label{text-decoration:line-through;color:#8392aa}
-.daynav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.daynav strong{font-size:20px}
-input[type=date],input[type=text],textarea{background:#0d1526;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px;width:100%}
-textarea{min-height:90px;resize:vertical}.field{margin-top:12px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
-.template{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.slot{background:#101a2c;border:1px solid var(--line);padding:11px;border-radius:11px}.slot b{display:block;font-size:13px}.slot span{color:var(--muted);font-size:12px}
-.weekrow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday{padding:9px 4px;text-align:center;border:1px solid var(--line);border-radius:9px;background:#101a2c}.weekday b{display:block;font-size:12px}.weekday span{font-size:11px;color:var(--muted)}
-.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#20304c;color:#b9caff;font-size:11px;font-weight:700}
-.hidden{display:none!important}.notice{border-left:3px solid var(--yellow);padding:9px 12px;background:#211f1a;color:#e8d9b0;border-radius:7px;font-size:13px}
-footer{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:460px){.wrap{padding:18px 12px 40px}.template{grid-template-columns:1fr}.months{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}}
+:root{color-scheme:light;--canvas:#e9eee8;--paper:#f8faf6;--ink:#20302c;--muted:#63726c;--line:#d4ddd4;--forest:#245849;--forest-dark:#1a4038;--sun:#e7bd56;--blue:#3d7391}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.55 "Aptos","Segoe UI",system-ui,sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:34px 24px 56px}
+header{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:30px 32px;margin-bottom:18px;background:var(--forest-dark);color:#f5f7ef;border-radius:20px}
+header p{color:#c7d5cd}
+.eyebrow{color:#438269;font-size:13px;font-weight:700;letter-spacing:.04em}
+header .eyebrow{color:#b9d78e}
+h1,h2,h3{line-height:1.2}
+h1{font:600 clamp(30px,4.5vw,46px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.03em;margin:8px 0}
+h2{font-size:21px;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 7px}
+p{color:var(--muted);margin:5px 0}
+.muted,.small{color:var(--muted)}
+.small{font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:9px 14px;border:1px solid #c9d5ca;border-radius:9px;background:#f5f8f2;color:var(--ink);font-weight:600}
+.btn:hover{background:#e6ede5}
+header .btn{border-color:#638174;background:transparent;color:#f5f7ef}
+header .btn:hover{background:#2b5549}
+.btn.primary{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:700}
+.btn.primary:hover{background:var(--forest-dark)}
+.btn:disabled{cursor:not-allowed;opacity:.45}
+.grid{display:grid;gap:14px}
+.stats{grid-template-columns:repeat(4,1fr);margin:18px 0}
+.card{padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.stat{border-top:3px solid var(--forest)}
+.stat strong{display:block;font-size:28px;line-height:1.25;margin:5px 0 2px}
+.stat span{font-size:13px;color:var(--muted)}
+.progress{height:8px;background:#dce5dc;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress>i{display:block;height:100%;width:0;background:var(--forest);border-radius:20px;transition:width .2s}
+.layout{grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);align-items:start}
+.tabs{position:sticky;top:8px;z-index:2;display:flex;gap:5px;overflow-x:auto;margin:18px 0;padding:6px;background:rgba(248,250,246,.94);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(10px)}
+.tab{min-height:42px;flex:0 0 auto;padding:8px 14px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-weight:600}
+.tab.active{background:var(--forest);color:#fff}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.month{min-height:68px;padding:11px;text-align:left;border:1px solid var(--line);background:#f2f6f0;color:var(--ink);border-radius:10px}
+.month.active{border-color:var(--forest);background:#e1ece3;box-shadow:inset 3px 0 var(--forest)}
+.month b{display:block}
+.month small{color:var(--muted)}
+.task{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task input{width:20px;height:20px;accent-color:var(--forest);margin:2px 0 0;flex-shrink:0}
+.task label{cursor:pointer}
+.task.done label{text-decoration:line-through;color:#78867f}
+.daynav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.daynav strong{font-size:20px}
+textarea{background:#fff;border:1px solid #c9d5ca;border-radius:9px;color:var(--ink);padding:11px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.field{margin-top:12px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.template{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.slot{background:#f0f5ef;border:1px solid var(--line);padding:11px;border-radius:10px}
+.slot b{display:block;font-size:13px}
+.slot span{color:var(--muted);font-size:13px}
+.weekrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.weekday{width:100%;min-height:100px;padding:9px 5px;text-align:center;border:1px solid var(--line);border-radius:9px;background:#f2f6f0;color:var(--ink)}
+.weekday:hover{border-color:var(--forest);background:#e5eee5}
+.weekday b,.weekday span{display:block}
+.weekday b{font-size:12px}
+.weekday span{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;padding:4px 9px;border-radius:6px;background:#e4eee5;color:var(--forest-dark);font-size:12px;font-weight:700}
+.hidden{display:none!important}
+.notice{border-left:3px solid #bd8c24;padding:10px 12px;background:#f6f0df;color:#55451d;border-radius:5px;font-size:13px}
+.save-status{min-height:22px}
+footer{margin-top:24px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wrap{padding:14px 12px 32px}header{align-items:flex-start;flex-direction:column;gap:14px;padding:22px 18px;border-radius:14px}.actions{width:100%}.actions .btn{flex:1}.card{padding:16px}.tabs{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:12px 0}.tab{min-width:0;white-space:normal}.weekrow{grid-template-columns:repeat(2,minmax(0,1fr))}.weekday{min-height:90px}.template{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.template{grid-template-columns:1fr}.daynav .btn{padding:8px}.stat strong{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
  <div><div class="eyebrow">Your learning workspace</div><h1>180-Day AI Engineer Tracker</h1><p>Small daily progress. Four projects. One job-ready portfolio.</p></div>
- <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="exportBtn">Export progress</button><button class="btn" id="resetBtn">Reset tracker</button></div>
+ <div class="actions"><button class="btn" id="exportBtn">Export progress</button><button class="btn" id="resetBtn">Reset tracker</button></div>
 </header>
 <section class="grid stats">
  <div class="card stat"><span>Overall progress</span><strong id="overall">0%</strong><div class="progress"><i id="overallBar"></i></div></div>
@@ -47,9 +93,9 @@ footer{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}
  <div class="card stat"><span>Learning milestones</span><strong id="tasksDone">0</strong><span id="tasksTotal">0 total checklist items</span></div>
  <div class="card stat"><span>Current phase</span><strong id="phase" style="font-size:19px">Month 1</strong><span id="phaseDays">Days 1–30</span></div>
 </section>
-<div class="tabs">
- <button class="tab active" data-tab="plan">Roadmap</button><button class="tab" data-tab="daily">Daily tracker</button><button class="tab" data-tab="weekly">Weekly view</button><button class="tab" data-tab="notes">Notes & review</button>
-</div>
+<nav class="tabs" aria-label="Tracker sections">
+ <button class="tab active" id="tab-plan" aria-current="page" data-tab="plan">Roadmap</button><button class="tab" id="tab-daily" data-tab="daily">Daily tracker</button><button class="tab" id="tab-weekly" data-tab="weekly">Weekly view</button><button class="tab" id="tab-notes" data-tab="notes">Notes & review</button>
+</nav>
 <section id="plan" class="tabpane">
  <div class="grid layout">
   <div class="card">
@@ -75,7 +121,7 @@ footer{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}
    <div class="progress"><i id="dayBar"></i></div><p id="dayFocus" style="margin:12px 0"></p>
    <h3>Today's session checklist</h3><div id="dailyTasks"></div>
    <div class="field"><label for="dayNote">What did I learn / what blocked me?</label><textarea id="dayNote" placeholder="Write a few lines. Be specific about errors and what you tried."></textarea></div>
-   <button class="btn primary" id="saveDay" style="margin-top:10px">Save today's log</button>
+   <button class="btn primary" id="saveDay" style="margin-top:10px">Save today's log</button><p class="small save-status" id="daySaveStatus" aria-live="polite"></p>
   </div>
   <aside class="card">
    <h2>2–3 hour template</h2>
@@ -100,11 +146,12 @@ footer{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}
 <section id="notes" class="tabpane hidden">
  <div class="grid layout">
   <div class="card"><h2>Weekly review</h2><p>Use this every Sunday. Keep it short and honest.</p>
-   <div class="field"><label>What did I build this week?</label><textarea id="reviewBuild"></textarea></div>
-   <div class="field"><label>What can I explain without notes?</label><textarea id="reviewExplain"></textarea></div>
-   <div class="field"><label>What errors did I solve?</label><textarea id="reviewErrors"></textarea></div>
-   <div class="field"><label>What is still incomplete?</label><textarea id="reviewNext"></textarea></div>
-   <button class="btn primary" id="saveReview" style="margin-top:10px">Save weekly review</button>
+   <div class="daynav"><button class="btn" id="prevReviewWeek">← Previous</button><strong id="reviewWeekTitle">Week 1</strong><button class="btn" id="nextReviewWeek">Next →</button></div>
+   <div class="field"><label for="reviewBuild">What did I build this week?</label><textarea id="reviewBuild"></textarea></div>
+   <div class="field"><label for="reviewExplain">What can I explain without notes?</label><textarea id="reviewExplain"></textarea></div>
+   <div class="field"><label for="reviewErrors">What errors did I solve?</label><textarea id="reviewErrors"></textarea></div>
+   <div class="field"><label for="reviewNext">What is still incomplete?</label><textarea id="reviewNext"></textarea></div>
+   <button class="btn primary" id="saveReview" style="margin-top:10px">Save weekly review</button><p class="small save-status" id="reviewSaveStatus" aria-live="polite"></p>
   </div>
   <aside class="card"><h2>Anti-tutorial-hell rules</h2><ol style="padding-left:20px;color:var(--muted)"><li>Watch only enough to start coding.</li><li>Close the tutorial and reproduce it.</li><li>Change at least two things.</li><li>Test a failure case deliberately.</li><li>Build one feature without copying.</li><li>If stuck 45 minutes, isolate the issue and ask for a hint—not a full solution.</li></ol><div class="notice">If you fall behind, reduce optional topics. Do not restart the roadmap.</div></aside>
  </div>
@@ -131,7 +178,7 @@ function dayMonth(d){return Math.min(5,Math.floor((d-1)/30))}
 function dateForDay(d){let x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);x.setDate(x.getDate()+d-1);return x}
 function fmt(d){return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
 function renderStats(){
- let completed=Object.values(state.days).filter(x=>x.checks&&x.checks.every(Boolean)).length;
+ let completed=Object.values(state.days).filter(x=>x.checks&&x.checks.length===dailyLabels.length&&x.checks.every(Boolean)).length;
  let total=months.reduce((a,m)=>a+m.done.length,0),done=0;
  months.forEach((m,i)=>done+=(state.monthTasks[i]||[]).filter(Boolean).length);
  let pct=Math.round((completed/180)*100);
@@ -155,25 +202,36 @@ function renderDay(){
  document.getElementById("dayDate").textContent=fmt(date);
  document.getElementById("dayFocus").innerHTML=`<span class="pill">${months[mi].title}</span> &nbsp; ${months[mi].topics[Math.min(months[mi].topics.length-1,Math.floor(((d-1)%30)/6))]}`;
  let el=document.getElementById("dailyTasks");el.innerHTML="";
- dailyLabels.forEach((t,i)=>{let row=document.createElement("div");row.className="task "+(obj.checks[i]?"done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!obj.checks[i];cb.onchange=()=>{obj.checks[i]=cb.checked;state.days[d]=obj;save();row.classList.toggle("done",cb.checked);document.getElementById("dayBar").style.width=(obj.checks.filter(Boolean).length/5*100)+"%"};let lab=document.createElement("label");lab.textContent=t;row.append(cb,lab);el.append(row)});
+ dailyLabels.forEach((t,i)=>{let row=document.createElement("div");row.className="task "+(obj.checks[i]?"done":"");let cb=document.createElement("input");cb.type="checkbox";cb.id="dailyTask"+i;cb.checked=!!obj.checks[i];cb.onchange=()=>{obj.checks[i]=cb.checked;state.days[d]=obj;save();row.classList.toggle("done",cb.checked);document.getElementById("dayBar").style.width=(obj.checks.filter(Boolean).length/5*100)+"%"};let lab=document.createElement("label");lab.htmlFor=cb.id;lab.textContent=t;row.append(cb,lab);el.append(row)});
  document.getElementById("dayNote").value=obj.note||"";document.getElementById("dayBar").style.width=(obj.checks.filter(Boolean).length/5*100)+"%";
  document.getElementById("prevDay").disabled=d===1;document.getElementById("nextDay").disabled=d===180;
 }
 function renderWeek(){
  let start=(selectedWeek-1)*7+1,end=Math.min(180,start+6),el=document.getElementById("weekDays");el.innerHTML="";
  document.getElementById("weekTitle").textContent="Week "+selectedWeek;document.getElementById("weekRange").textContent=`Days ${start}–${end}`;
- for(let d=start;d<=end;d++){let x=state.days[d]||{checks:[]},n=x.checks.filter(Boolean).length;let date=dateForDay(d);let div=document.createElement("div");div.className="weekday";div.innerHTML=`<b>Day ${d}</b><span>${date.toLocaleDateString(undefined,{weekday:"short"})}</span><div class="progress"><i style="width:${n/5*100}%"></i></div><span>${n}/5</span>`;div.style.cursor="pointer";div.onclick=()=>{selectedDay=d;showTab("daily");renderDay()};el.append(div)}
+ for(let d=start;d<=end;d++){let x=state.days[d]||{checks:[]},n=x.checks.filter(Boolean).length;let date=dateForDay(d);let button=document.createElement("button");button.className="weekday";button.type="button";button.setAttribute("aria-label",`Day ${d}, ${n} of 5 tasks complete. Open daily tracker.`);button.innerHTML=`<b>Day ${d}</b><span>${date.toLocaleDateString(undefined,{weekday:"short"})}</span><div class="progress"><i style="width:${n/5*100}%"></i></div><span>${n}/5</span>`;button.onclick=()=>{selectedDay=d;showTab("daily");renderDay()};el.append(button)}
  let mi=dayMonth(start);document.getElementById("weekGoal").textContent=goals[mi];let done=0;for(let d=start;d<=end;d++){let x=state.days[d]||{checks:[]};if(x.checks.length===5&&x.checks.every(Boolean))done++}
  document.getElementById("weekBar").style.width=(done/(end-start+1)*100)+"%";document.getElementById("weekProgress").textContent=`${done} of ${end-start+1} daily sessions fully completed. Sunday is a light review/rest day.`;
  document.getElementById("prevWeek").disabled=selectedWeek===1;document.getElementById("nextWeek").disabled=selectedWeek===26;
+ document.getElementById("prevReviewWeek").disabled=selectedWeek===1;document.getElementById("nextReviewWeek").disabled=selectedWeek===26;renderReview();
 }
-function showTab(tab){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));document.querySelectorAll(".tabpane").forEach(x=>x.classList.toggle("hidden",x.id!==tab))}
+function renderReview(){
+ let review=state.reviews[selectedWeek]||{};
+ document.getElementById("reviewWeekTitle").textContent="Week "+selectedWeek;
+ document.getElementById("reviewBuild").value=review.build||"";
+ document.getElementById("reviewExplain").value=review.explain||"";
+ document.getElementById("reviewErrors").value=review.errors||"";
+ document.getElementById("reviewNext").value=review.next||"";
+ document.getElementById("reviewSaveStatus").textContent="";
+}
+function showTab(tab){document.querySelectorAll(".tab").forEach(x=>{let active=x.dataset.tab===tab;x.classList.toggle("active",active);if(active)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});document.querySelectorAll(".tabpane").forEach(x=>x.classList.toggle("hidden",x.id!==tab))}
 document.querySelectorAll(".tab").forEach(x=>x.onclick=()=>showTab(x.dataset.tab));
 document.getElementById("prevDay").onclick=()=>{selectedDay=Math.max(1,selectedDay-1);renderDay()};document.getElementById("nextDay").onclick=()=>{selectedDay=Math.min(180,selectedDay+1);renderDay()};
-document.getElementById("saveDay").onclick=()=>{let o=state.days[selectedDay]||{checks:[]};o.note=document.getElementById("dayNote").value;state.days[selectedDay]=o;save();alert("Daily log saved.")};
+document.getElementById("saveDay").onclick=()=>{let o=state.days[selectedDay]||{checks:[]};o.note=document.getElementById("dayNote").value;state.days[selectedDay]=o;save();document.getElementById("daySaveStatus").textContent="Daily log saved on this device."};
 document.getElementById("prevWeek").onclick=()=>{selectedWeek=Math.max(1,selectedWeek-1);renderWeek()};document.getElementById("nextWeek").onclick=()=>{selectedWeek=Math.min(26,selectedWeek+1);renderWeek()};
-document.getElementById("saveReview").onclick=()=>{state.reviews[selectedWeek]={build:reviewBuild.value,explain:reviewExplain.value,errors:reviewErrors.value,next:reviewNext.value};save();alert("Weekly review saved.")};
-document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ai-engineer-180-day-progress.json";a.click();URL.revokeObjectURL(url)};
+document.getElementById("prevReviewWeek").onclick=()=>{selectedWeek=Math.max(1,selectedWeek-1);renderWeek()};document.getElementById("nextReviewWeek").onclick=()=>{selectedWeek=Math.min(26,selectedWeek+1);renderWeek()};
+document.getElementById("saveReview").onclick=()=>{state.reviews[selectedWeek]={build:document.getElementById("reviewBuild").value,explain:document.getElementById("reviewExplain").value,errors:document.getElementById("reviewErrors").value,next:document.getElementById("reviewNext").value};save();document.getElementById("reviewSaveStatus").textContent=`Week ${selectedWeek} review saved on this device.`};
+document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ai-engineer-180-day-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 document.getElementById("resetBtn").onclick=()=>{if(confirm("This will erase all tracker progress saved in this browser. Export a backup first. Continue?")){localStorage.removeItem(KEY);state={days:{},monthTasks:{},reviews:{}};renderAll()}};
 function renderAll(){renderMonths();renderMonthDetail();renderDay();renderWeek();renderStats()}
 renderAll();
