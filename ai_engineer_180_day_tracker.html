@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>180-Day AI Engineer Tracker</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--text:#edf2ff;--muted:#9aa9c2;--line:#293650;--accent:#7c9cff;--green:#43c59e;--yellow:#f3c969;--red:#ff7d87}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#101a2d);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:6px 0}h2{font-size:21px;margin:0 0 14px}h3{font-size:16px;margin:0 0 7px}
+p{color:var(--muted);margin:5px 0}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:10px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#081126;font-weight:800}
+.btn.danger{color:#ff9da4}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,1fr);margin:20px 0}
+.card{background:rgba(19,27,46,.94);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat strong{display:block;font-size:27px;margin-top:3px}.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#26334b;border-radius:20px;overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:20px;transition:width .2s}
+.layout{grid-template-columns: minmax(0,1.5fr) minmax(280px,.8fr);align-items:start}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted)}.tab.active{background:var(--panel2);color:var(--text);border-color:var(--accent)}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.month{padding:12px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px}.month.active{border-color:var(--accent);background:#1b2945}.month b{display:block}.month small{color:var(--muted)}
+.task{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:18px;height:18px;accent-color:var(--green);margin-top:3px;flex-shrink:0}.task label{cursor:pointer}.task.done label{text-decoration:line-through;color:#8392aa}
+.daynav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.daynav strong{font-size:20px}
+input[type=date],input[type=text],textarea{background:#0d1526;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:9px;width:100%}
+textarea{min-height:90px;resize:vertical}.field{margin-top:12px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.template{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.slot{background:#101a2c;border:1px solid var(--line);padding:11px;border-radius:11px}.slot b{display:block;font-size:13px}.slot span{color:var(--muted);font-size:12px}
+.weekrow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.weekday{padding:9px 4px;text-align:center;border:1px solid var(--line);border-radius:9px;background:#101a2c}.weekday b{display:block;font-size:12px}.weekday span{font-size:11px;color:var(--muted)}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#20304c;color:#b9caff;font-size:11px;font-weight:700}
+.hidden{display:none!important}.notice{border-left:3px solid var(--yellow);padding:9px 12px;background:#211f1a;color:#e8d9b0;border-radius:7px;font-size:13px}
+footer{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.months{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.wrap{padding:18px 12px 40px}.template{grid-template-columns:1fr}.months{grid-template-columns:1fr 1fr}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><div class="eyebrow">Your learning workspace</div><h1>180-Day AI Engineer Tracker</h1><p>Small daily progress. Four projects. One job-ready portfolio.</p></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="exportBtn">Export progress</button><button class="btn" id="resetBtn">Reset tracker</button></div>
+</header>
+<section class="grid stats">
+ <div class="card stat"><span>Overall progress</span><strong id="overall">0%</strong><div class="progress"><i id="overallBar"></i></div></div>
+ <div class="card stat"><span>Days completed</span><strong id="daysDone">0 / 180</strong><span>Daily sessions checked off</span></div>
+ <div class="card stat"><span>Learning milestones</span><strong id="tasksDone">0</strong><span id="tasksTotal">0 total checklist items</span></div>
+ <div class="card stat"><span>Current phase</span><strong id="phase" style="font-size:19px">Month 1</strong><span id="phaseDays">Days 1–30</span></div>
+</section>
+<div class="tabs">
+ <button class="tab active" data-tab="plan">Roadmap</button><button class="tab" data-tab="daily">Daily tracker</button><button class="tab" data-tab="weekly">Weekly view</button><button class="tab" data-tab="notes">Notes & review</button>
+</div>
+<section id="plan" class="tabpane">
+ <div class="grid layout">
+  <div class="card">
+   <h2>Six-month roadmap</h2><p style="margin-bottom:14px">Select a month to see its focus, project and completion checklist.</p>
+   <div class="months" id="monthButtons"></div>
+   <div style="height:18px"></div>
+   <div id="monthDetail"></div>
+  </div>
+  <aside class="card">
+   <h2>Study rules</h2>
+   <div class="task"><span class="pill">01</span><div><b>Learn briefly</b><p>20–30 minutes of video or documentation.</p></div></div>
+   <div class="task"><span class="pill">02</span><div><b>Code more</b><p>75–100 minutes of hands-on practice.</p></div></div>
+   <div class="task"><span class="pill">03</span><div><b>Record learning</b><p>Write what worked, errors and decisions.</p></div></div>
+   <div class="task"><span class="pill">04</span><div><b>Recall</b><p>Explain one concept without notes.</p></div></div>
+   <div class="notice" style="margin-top:12px">Move on when you can build the basic feature, explain it and test it. Don't wait to feel perfect.</div>
+  </aside>
+ </div>
+</section>
+<section id="daily" class="tabpane hidden">
+ <div class="grid layout">
+  <div class="card">
+   <div class="daynav"><button class="btn" id="prevDay">← Previous</button><div style="text-align:center"><strong id="dayTitle">Day 1</strong><div class="small" id="dayDate"></div></div><button class="btn" id="nextDay">Next →</button></div>
+   <div class="progress"><i id="dayBar"></i></div><p id="dayFocus" style="margin:12px 0"></p>
+   <h3>Today's session checklist</h3><div id="dailyTasks"></div>
+   <div class="field"><label for="dayNote">What did I learn / what blocked me?</label><textarea id="dayNote" placeholder="Write a few lines. Be specific about errors and what you tried."></textarea></div>
+   <button class="btn primary" id="saveDay" style="margin-top:10px">Save today's log</button>
+  </div>
+  <aside class="card">
+   <h2>2–3 hour template</h2>
+   <div class="template">
+    <div class="slot"><b>Learn · 20–30 min</b><span>One focused video or docs section.</span></div>
+    <div class="slot"><b>Code · 75–100 min</b><span>Reproduce, modify, build independently.</span></div>
+    <div class="slot"><b>Document · 20 min</b><span>Notes, errors, Git commit.</span></div>
+    <div class="slot"><b>Recall · 10 min</b><span>Explain one idea without notes.</span></div>
+   </div>
+   <div style="height:16px"></div><h3>Weekly rhythm</h3>
+   <p>Mon–Tue: learn and practice</p><p>Wed: independent implementation</p><p>Thu: project integration</p><p>Fri: debug and test</p><p>Sat: finish a milestone</p><p>Sun: 30–60 min light review or rest</p>
+  </aside>
+ </div>
+</section>
+<section id="weekly" class="tabpane hidden">
+ <div class="card">
+  <div class="daynav"><button class="btn" id="prevWeek">← Previous week</button><div style="text-align:center"><h2 id="weekTitle" style="margin:0">Week 1</h2><span class="small" id="weekRange"></span></div><button class="btn" id="nextWeek">Next week →</button></div>
+  <div class="weekrow" id="weekDays"></div><div style="height:16px"></div><h3>Weekly target</h3><p id="weekGoal"></p>
+  <div class="progress"><i id="weekBar"></i></div><p id="weekProgress" class="small"></p>
+ </div>
+</section>
+<section id="notes" class="tabpane hidden">
+ <div class="grid layout">
+  <div class="card"><h2>Weekly review</h2><p>Use this every Sunday. Keep it short and honest.</p>
+   <div class="field"><label>What did I build this week?</label><textarea id="reviewBuild"></textarea></div>
+   <div class="field"><label>What can I explain without notes?</label><textarea id="reviewExplain"></textarea></div>
+   <div class="field"><label>What errors did I solve?</label><textarea id="reviewErrors"></textarea></div>
+   <div class="field"><label>What is still incomplete?</label><textarea id="reviewNext"></textarea></div>
+   <button class="btn primary" id="saveReview" style="margin-top:10px">Save weekly review</button>
+  </div>
+  <aside class="card"><h2>Anti-tutorial-hell rules</h2><ol style="padding-left:20px;color:var(--muted)"><li>Watch only enough to start coding.</li><li>Close the tutorial and reproduce it.</li><li>Change at least two things.</li><li>Test a failure case deliberately.</li><li>Build one feature without copying.</li><li>If stuck 45 minutes, isolate the issue and ask for a hint—not a full solution.</li></ol><div class="notice">If you fall behind, reduce optional topics. Do not restart the roadmap.</div></aside>
+ </div>
+</section>
+<footer>Progress is saved in this browser on this device. Export a backup regularly.</footer>
+</div>
+<script>
+const months=[
+{title:"Software foundations",days:"1–30",topics:["Python: functions, loops, collections, exceptions, OOP and modules","Production Python: type hints, Pydantic, virtual environments, async/await and HTTPX","FastAPI: routes, request/response models, status codes and error handling","SQL + PostgreSQL: CRUD, JOIN, GROUP BY, ORDER BY and database connections","Git, Linux, pytest and Docker basics"],project:"Build a Job Tracker API and a Notes/Knowledge API.",done:["Write Python functions, loops, classes and handle exceptions independently","Use virtual environments, type hints and Pydantic","Write an async HTTP request and explain async/await","Build two FastAPI REST APIs","Perform SQL CRUD, JOIN and GROUP BY queries","Connect FastAPI to PostgreSQL","Use Git branches and basic Linux commands","Dockerize and run a basic API"],resources:["Python: CodeWithHarry or freeCodeCamp Python","FastAPI: official tutorial at fastapi.tiangolo.com","SQL: freeCodeCamp PostgreSQL course","Docker: official Docker getting-started guide"]},
+{title:"LLMs and RAG",days:"31–60",topics:["LLM basics: tokens, context windows, attention, inference and embeddings","Prompt engineering, structured JSON output, Pydantic validation and model APIs","PDF loading, chunking, embeddings and ChromaDB","Semantic search, BM25, hybrid retrieval and reranking","Citations, no-answer handling and evaluation with a 20-question test set"],project:"Project 1 — RAG Document Assistant: ask questions over PDFs and return grounded answers with citations.",done:["Explain tokens, embeddings, attention and context windows","Call an LLM API using Python","Generate and validate structured JSON","Run a local model using Ollama or a hosted API","Load PDFs and split them into chunks","Store and retrieve embeddings using ChromaDB","Implement hybrid retrieval and reranking","Return source citations and handle missing answers","Evaluate with 20 questions and document failures"],resources:["3Blue1Brown: Attention in Transformers","LangChain: RAG documentation","Ollama and ChromaDB official documentation","Ragas documentation for retrieval evaluation"]},
+{title:"Agents and tool calling",days:"61–90",topics:["Agent vs chatbot, ReAct and tool-calling concepts","Build a pure Python agent loop before using frameworks","Structured tool schemas, retries, error handling and step limits","Firecrawl search/scraping and structured extraction","Streamlit interface, citations and failure-case tests"],project:"Project 2 — Website Search Agent: search pages, extract facts, summarize and cite sources.",done:["Explain the difference between a chatbot and an agent","Build a tool-calling loop without an agent framework","Validate tool arguments and handle invalid tools","Add retries and maximum-step limits","Search and scrape websites","Extract structured JSON from web content","Cite sources in the final answer","Build a simple Streamlit interface","Test failed searches, empty results and invalid data","Publish README and a short demo"],resources:["LangChain agent concepts and tool-calling docs","Firecrawl Search and Extract documentation","Streamlit official tutorials"]},
+{title:"LangGraph, memory and MCP",days:"91–120",topics:["LangGraph: state, nodes, edges and conditional routing","Checkpoints, short/long-term memory and recovery","Human-in-the-loop approval for sensitive actions","MCP host/client/server architecture and Python SDK","GitHub MCP: repository inspection, PR summaries and approved issue creation"],project:"Project 3 — GitHub MCP Agent: inspect repositories and summarize work; require approval before write actions.",done:["Build a LangGraph conditional workflow","Explain nodes, edges, state and checkpointing","Implement conversation memory","Require approval for sensitive actions","Explain MCP hosts, clients and servers","Build a small custom MCP server","Connect a Python MCP client","Inspect GitHub repositories and summarize PRs","Keep the agent read-only by default and approve writes"],resources:["LangGraph official documentation","Hugging Face MCP Course","Model Context Protocol official docs","GitHub MCP Server repository"]},
+{title:"Evaluation, safety and LLMOps",days:"121–150",topics:["Golden datasets: happy paths, edge cases and adversarial tests","Ragas or DeepEval: faithfulness, relevance and judge-based evaluation","Tracing, latency, token usage, cost and error monitoring","Prompt injection, PII protection, output validation and tool permissions","Customer support flows, SQLite data, memory and human escalation"],project:"Project 4 — Customer Support Chatbot with Memory: order lookup, returns, damage reports and escalation.",done:["Create at least 50 evaluation cases","Explain faithfulness and answer relevance","Run automated RAG evaluations and inspect judgments","Test tool-calling failures","Measure latency, token usage and approximate cost","Trace requests with LangSmith or Arize Phoenix","Test prompt-injection scenarios","Implement basic PII and output protections","Build customer support tools and persistent memory","Isolate customer data and support human handoff"],resources:["Ragas or DeepEval official documentation","LangSmith or Arize Phoenix tutorials","OWASP Top 10 for LLM Applications"]},
+{title:"Capstone and job readiness",days:"151–180",topics:["Design a coherent capstone architecture and API","Integrate RAG, web research, tools and conversation state","Docker, deployment, automated tests, logging and monitoring","Publish evaluation results, cost/latency measurements and demo","Resume, GitHub, interview practice and targeted applications"],project:"Flagship — AI Knowledge & Operations Assistant combining document Q&A, web research and approved tools.",done:["Document the flagship architecture","Integrate RAG with citations","Implement at least one useful agent/tool workflow","Add conversation state or memory","Require approval for sensitive actions","Dockerize and deploy a working demo","Publish evaluation results and performance measurements","Finish README, screenshots and two-minute demo","Update resume and LinkedIn with truthful project details","Explain architecture and debug common failures"],resources:["FastAPI and Docker official documentation","Hugging Face Learn","Practice Python, SQL, RAG, agents and system-design interviews"]}
+];
+const dailyLabels=["Study one focused video or documentation section","Code the concept yourself; reproduce and modify it","Add one feature to the current project or solve exercises","Write notes, record errors and make a Git commit","Explain one concept aloud without looking at notes"];
+const goals=["Python foundations and two APIs","LLM APIs, embeddings and a working RAG pipeline","A reliable tool-calling agent and web research app","Stateful workflows and a safe GitHub MCP integration","Evaluation, observability, safety and customer-support memory","A deployed capstone, polished portfolio and interview practice"];
+const KEY="ai180tracker_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+state.days=state.days||{};state.monthTasks=state.monthTasks||{};state.reviews=state.reviews||{};
+let selectedMonth=0,selectedDay=1,selectedWeek=1;
+function save(){localStorage.setItem(KEY,JSON.stringify(state));renderStats()}
+function dayMonth(d){return Math.min(5,Math.floor((d-1)/30))}
+function dateForDay(d){let x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);x.setDate(x.getDate()+d-1);return x}
+function fmt(d){return d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})}
+function renderStats(){
+ let completed=Object.values(state.days).filter(x=>x.checks&&x.checks.every(Boolean)).length;
+ let total=months.reduce((a,m)=>a+m.done.length,0),done=0;
+ months.forEach((m,i)=>done+=(state.monthTasks[i]||[]).filter(Boolean).length);
+ let pct=Math.round((completed/180)*100);
+ document.getElementById("overall").textContent=pct+"%";document.getElementById("overallBar").style.width=pct+"%";
+ document.getElementById("daysDone").textContent=completed+" / 180";
+ document.getElementById("tasksDone").textContent=done;document.getElementById("tasksTotal").textContent=total+" checklist items";
+ let mi=dayMonth(Math.min(180,Math.max(1,selectedDay)));document.getElementById("phase").textContent="Month "+(mi+1);document.getElementById("phaseDays").textContent="Days "+(mi*30+1)+"–"+(mi===5?180:(mi+1)*30);
+}
+function renderMonths(){
+ const b=document.getElementById("monthButtons");b.innerHTML="";
+ months.forEach((m,i)=>{let btn=document.createElement("button");btn.className="month "+(i===selectedMonth?"active":"");let arr=state.monthTasks[i]||[];let n=arr.filter(Boolean).length;btn.innerHTML=`<b>Month ${i+1}</b><small>Days ${m.days} · ${n}/${m.done.length} done</small>`;btn.onclick=()=>{selectedMonth=i;renderMonths();renderMonthDetail()};b.append(btn)});
+}
+function renderMonthDetail(){
+ const m=months[selectedMonth],arr=state.monthTasks[selectedMonth]||[];let el=document.getElementById("monthDetail");
+ el.innerHTML=`<div class="eyebrow">Month ${selectedMonth+1} · Days ${m.days}</div><h2 style="margin:5px 0">${m.title}</h2><div class="pill">Project milestone</div><p style="margin:8px 0 15px">${m.project}</p><h3>Topics to cover</h3><ul style="color:var(--muted);padding-left:20px">${m.topics.map(x=>`<li style="margin:6px 0">${x}</li>`).join("")}</ul><h3 style="margin-top:18px">Done criteria</h3><div id="monthChecks"></div><h3 style="margin-top:18px">Learning resources</h3><ul style="color:var(--muted);padding-left:20px">${m.resources.map(x=>`<li style="margin:5px 0">${x}</li>`).join("")}</ul>`;
+ let c=el.querySelector("#monthChecks");m.done.forEach((t,i)=>{let row=document.createElement("div");row.className="task "+(arr[i]?"done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!arr[i];cb.id="mt"+i;cb.onchange=()=>{let a=state.monthTasks[selectedMonth]||[];a[i]=cb.checked;state.monthTasks[selectedMonth]=a;save();renderMonths();row.classList.toggle("done",cb.checked)};let lab=document.createElement("label");lab.htmlFor=cb.id;lab.textContent=t;row.append(cb,lab);c.append(row)});
+}
+function renderDay(){
+ let d=selectedDay,mi=dayMonth(d),date=dateForDay(d),obj=state.days[d]||{checks:[],note:""};
+ document.getElementById("dayTitle").textContent="Day "+d+" · Month "+(mi+1);
+ document.getElementById("dayDate").textContent=fmt(date);
+ document.getElementById("dayFocus").innerHTML=`<span class="pill">${months[mi].title}</span> &nbsp; ${months[mi].topics[Math.min(months[mi].topics.length-1,Math.floor(((d-1)%30)/6))]}`;
+ let el=document.getElementById("dailyTasks");el.innerHTML="";
+ dailyLabels.forEach((t,i)=>{let row=document.createElement("div");row.className="task "+(obj.checks[i]?"done":"");let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!obj.checks[i];cb.onchange=()=>{obj.checks[i]=cb.checked;state.days[d]=obj;save();row.classList.toggle("done",cb.checked);document.getElementById("dayBar").style.width=(obj.checks.filter(Boolean).length/5*100)+"%"};let lab=document.createElement("label");lab.textContent=t;row.append(cb,lab);el.append(row)});
+ document.getElementById("dayNote").value=obj.note||"";document.getElementById("dayBar").style.width=(obj.checks.filter(Boolean).length/5*100)+"%";
+ document.getElementById("prevDay").disabled=d===1;document.getElementById("nextDay").disabled=d===180;
+}
+function renderWeek(){
+ let start=(selectedWeek-1)*7+1,end=Math.min(180,start+6),el=document.getElementById("weekDays");el.innerHTML="";
+ document.getElementById("weekTitle").textContent="Week "+selectedWeek;document.getElementById("weekRange").textContent=`Days ${start}–${end}`;
+ for(let d=start;d<=end;d++){let x=state.days[d]||{checks:[]},n=x.checks.filter(Boolean).length;let date=dateForDay(d);let div=document.createElement("div");div.className="weekday";div.innerHTML=`<b>Day ${d}</b><span>${date.toLocaleDateString(undefined,{weekday:"short"})}</span><div class="progress"><i style="width:${n/5*100}%"></i></div><span>${n}/5</span>`;div.style.cursor="pointer";div.onclick=()=>{selectedDay=d;showTab("daily");renderDay()};el.append(div)}
+ let mi=dayMonth(start);document.getElementById("weekGoal").textContent=goals[mi];let done=0;for(let d=start;d<=end;d++){let x=state.days[d]||{checks:[]};if(x.checks.length===5&&x.checks.every(Boolean))done++}
+ document.getElementById("weekBar").style.width=(done/(end-start+1)*100)+"%";document.getElementById("weekProgress").textContent=`${done} of ${end-start+1} daily sessions fully completed. Sunday is a light review/rest day.`;
+ document.getElementById("prevWeek").disabled=selectedWeek===1;document.getElementById("nextWeek").disabled=selectedWeek===26;
+}
+function showTab(tab){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));document.querySelectorAll(".tabpane").forEach(x=>x.classList.toggle("hidden",x.id!==tab))}
+document.querySelectorAll(".tab").forEach(x=>x.onclick=()=>showTab(x.dataset.tab));
+document.getElementById("prevDay").onclick=()=>{selectedDay=Math.max(1,selectedDay-1);renderDay()};document.getElementById("nextDay").onclick=()=>{selectedDay=Math.min(180,selectedDay+1);renderDay()};
+document.getElementById("saveDay").onclick=()=>{let o=state.days[selectedDay]||{checks:[]};o.note=document.getElementById("dayNote").value;state.days[selectedDay]=o;save();alert("Daily log saved.")};
+document.getElementById("prevWeek").onclick=()=>{selectedWeek=Math.max(1,selectedWeek-1);renderWeek()};document.getElementById("nextWeek").onclick=()=>{selectedWeek=Math.min(26,selectedWeek+1);renderWeek()};
+document.getElementById("saveReview").onclick=()=>{state.reviews[selectedWeek]={build:reviewBuild.value,explain:reviewExplain.value,errors:reviewErrors.value,next:reviewNext.value};save();alert("Weekly review saved.")};
+document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ai-engineer-180-day-progress.json";a.click();URL.revokeObjectURL(url)};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("This will erase all tracker progress saved in this browser. Export a backup first. Continue?")){localStorage.removeItem(KEY);state={days:{},monthTasks:{},reviews:{}};renderAll()}};
+function renderAll(){renderMonths();renderMonthDetail();renderDay();renderWeek();renderStats()}
+renderAll();
+</script>
+</body>
+</html>
